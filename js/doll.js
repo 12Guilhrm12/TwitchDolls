@@ -15,8 +15,10 @@ function loadImage(src, fallback) {
 
 /// Doll \\\
 class Doll {
-    constructor(nickname) {
+    constructor(nickname, frames = 2) {
         this.name      = nickname;
+
+        this.wframes   = frames;
 
         this.x         = 0;
         this.y         = 0;
@@ -26,7 +28,16 @@ class Doll {
 
         this.sprites   = {
             idle: loadImage(`assets/${this.name}/idle.png`,  "assets/default/idle.png"),
-            walk: [loadImage(`assets/${this.name}/walk1.png`, "assets/default/walk1.png"), loadImage(`assets/${this.name}/walk2.png`, "assets/default/walk2.png")]
+            walk: []
+        }
+
+        for (let i = 1; i <= this.wframes; i++) {
+            this.sprites.walk.push(
+                loadImage(
+                    `assets/${this.name}/walk${i}.png`,
+                    `assets/default/walk${i}.png`
+                )
+            );
         }
 
         this.frameIndex = 0;

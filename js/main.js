@@ -4,6 +4,13 @@ const ctx = canvas.getContext("2d");
 // Objeto para guardar todos os Dolls
 const dolls = {};
 
+const dollConfig = {
+    "12guilhrm12"                : { walkFrames: 2 },
+    "lucbarosa"                  : { walkFrames: 2 },
+    "fofinhogamer11"             : { walkFrames: 3 },
+    "dogcaramelodomadordedino"   : { walkFrames: 2 },
+};
+
 // Supondo que server.js está rodando no mesmo host
 const ws = new WebSocket(`ws://${window.location.hostname}:3000`);
 
@@ -18,7 +25,8 @@ ws.onmessage = (event) => {
 
     // Se o usuário ainda não tiver Doll, cria
     if(!dolls[user]) {
-        dolls[user] = new Doll(user);
+        const config = dollConfig[user] || { walkFrames: 2 };
+        dolls[user] = new Doll(user, config.walkFrames);
         // Opcional: posição inicial aleatória
         dolls[user].x = Math.floor(Math.random() * (canvas.width - 50));
         dolls[user].y = 1080 - 128;
